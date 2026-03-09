@@ -1,8 +1,6 @@
 "use strict";
-const { contextBridge } = require('electron');
-const pathModule = require('path');
-const { getCountdowns } = require(pathModule.join(__dirname, '../lib/holidays.js'));
+const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('electronAPI', {
     platform: process.platform,
-    getCountdowns: getCountdowns,
+    getCountdownsAsync: () => ipcRenderer.invoke('get-countdowns'),
 });

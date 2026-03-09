@@ -2,16 +2,18 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const electron = require('electron');
 const pathModule = require('path');
+const { ensureHolidayCnLoaded } = require(pathModule.join(__dirname, '../lib/fetchHolidayCn.js'));
+const { getCountdowns } = require(pathModule.join(__dirname, '../lib/holidays.js'));
 const isMac = process.platform === 'darwin';
 let mainWindow = null;
 let tray = null;
 function createWindow() {
     mainWindow = new electron.BrowserWindow({
         width: 420,
-        height: 200,
+        height: 293,
         show: false,
         frame: true,
-        resizable: false,
+        resizable: true,
         fullscreenable: false,
         skipTaskbar: true,
         webPreferences: {
@@ -20,11 +22,20 @@ function createWindow() {
             nodeIntegration: false,
         },
     });
-    mainWindow.loadFile(pathModule.join(__dirname, '../renderer/index.html'));
+    mainWindow.loadFile(pathModule.join(__dirname, '../renderer-dist/index.html'));
     mainWindow.on('blur', () => mainWindow?.hide());
     mainWindow.setMenuBarVisibility(false);
+    const logoPath = pathModule.join(__dirname, '../images/logo.png');
+    const logoIcon = electron.nativeImage.createFromPath(logoPath);
+    if (!logoIcon.isEmpty()) {
+        mainWindow.setIcon(logoIcon);
+    }
 }
 function getTrayIcon() {
+    const logoPath = pathModule.join(__dirname, '../images/logo.png');
+    const logoIcon = electron.nativeImage.createFromPath(logoPath);
+    if (!logoIcon.isEmpty())
+        return logoIcon;
     const iconName = isMac ? 'trayTemplate.png' : 'tray.ico';
     const icon = electron.nativeImage.createFromPath(pathModule.join(__dirname, '../assets', iconName));
     if (!icon.isEmpty())
@@ -89,6 +100,10 @@ function showWindowNearTray() {
 electron.app.whenReady().then(() => {
     createTray();
     createWindow();
+    electron.ipcMain.handle('get-countdowns', async () => {
+        await ensureHolidayCnLoaded();
+        return getCountdowns(new Date());
+    });
 });
 electron.app.on('window-all-closed', () => {
     if (!isMac)

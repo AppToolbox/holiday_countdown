@@ -12,6 +12,11 @@
 
 示例：当前为 3 月 9 日时，第二列显示「植树节 xx 天」，第三列显示「清明节 xx 天」；若最近节日与最近法定放假都是清明节同一天，则只显示第二列。
 
+## 数据来源
+
+- **法定放假日期**：来自 [NateScarlet/holiday-cn](https://github.com/NateScarlet/holiday-cn)，按年拉取 JSON（`https://cdn.jsdelivr.net/gh/NateScarlet/holiday-cn@master/{年份}.json`），数据由国务院公告自动抓取并更新。
+- **公历固定节日**（如妇女节、植树节、教师节等）及**清明**：本地规则计算；未拉取到 holiday-cn 时法定放假使用内置兜底数据。
+
 ## 使用方法
 
 ### 安装依赖
@@ -51,22 +56,13 @@ npm start
 - 鼠标悬停在各列数字上可看到具体目标日期。
 - 每分钟自动刷新一次倒计时。
 
-## 技术栈
-
-- [Electron](https://www.electronjs.org/)：跨平台桌面应用
-- [React](https://react.dev/) + [Vite](https://vitejs.dev/)：渲染层
-- [TypeScript](https://www.typescriptlang.org/)：类型安全
-- [Tailwind CSS](https://tailwindcss.com/)：样式
-- [antd](https://ant.design/)：UI 组件
-- [lodash](https://lodash.com/)：工具函数
-
 ## 赞助
 
 如果这个项目对你有帮助，欢迎请我喝杯咖啡。
 
 | 微信 | 支付宝 |
 |------|--------|
-| ![微信收款码](images/wechat.JPG) | ![支付宝收款码](images/alipay.JPG) |
+| <img src="images/wechat.jpg" alt="微信收款码" height="240" /> | <img src="images/alipay.jpg" alt="支付宝收款码" height="240" /> |
 
 打开微信/支付宝扫一扫即可赞助，感谢支持。
 
