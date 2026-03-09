@@ -4,32 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>节假日倒计时</title>
-  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="app">
-    <header class="header">
-      <span class="title">节假日倒计时</span>
-      <button type="button" class="btn-theme" id="btn-theme" title="切换深色/浅色">深色</button>
-    </header>
-    <main class="columns">
-      <section class="col" id="col-saturday">
-        <div class="col-label">最近周六</div>
-        <div class="col-value" id="val-saturday">--</div>
-      </section>
-      <section class="col" id="col-holiday">
-        <div class="col-label">最近节日</div>
-        <div class="col-value" id="val-holiday">--</div>
-      </section>
-      <section class="col" id="col-statutory">
-        <div class="col-label">最近法定放假</div>
-        <div class="col-value" id="val-statutory">--</div>
-      </section>
-    </main>
-    <footer class="footer">
-      <span id="date-display"></span>
-    </footer>
-  </div>
-  <script src="app.js"></script>
+  <div id="root"></div>
+  <script type="module" src="/main.tsx"></script>
 </body>
 </html>

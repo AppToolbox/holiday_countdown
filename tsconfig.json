@@ -11,5 +11,5 @@
     "resolveJsonModule": true,
     "noEmitOnError": true
   },
-  "include": ["main/**/*.ts", "lib/**/*.ts", "renderer/**/*.ts"]
+  "include": ["main/**/*.ts", "lib/**/*.ts"]
 }

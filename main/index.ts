@@ -21,7 +21,7 @@ function createWindow(): void {
       nodeIntegration: false,
     },
   });
-  mainWindow!.loadFile(pathModule.join(__dirname, '../renderer/index.html'));
+  mainWindow!.loadFile(pathModule.join(__dirname, '../renderer-dist/index.html'));
   mainWindow!.on('blur', () => mainWindow?.hide());
   mainWindow!.setMenuBarVisibility(false);
 }

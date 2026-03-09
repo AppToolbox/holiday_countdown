@@ -54,8 +54,11 @@ npm start
 ## 技术栈
 
 - [Electron](https://www.electronjs.org/)：跨平台桌面应用
+- [React](https://react.dev/) + [Vite](https://vitejs.dev/)：渲染层
 - [TypeScript](https://www.typescriptlang.org/)：类型安全
-- 无额外 UI 框架，纯 HTML/CSS/TS，体积小、启动快
+- [Tailwind CSS](https://tailwindcss.com/)：样式
+- [antd](https://ant.design/)：UI 组件
+- [lodash](https://lodash.com/)：工具函数
 
 ## 赞助
 
